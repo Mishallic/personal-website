@@ -163,7 +163,7 @@ const Wallpaper = () => {
             <pre className='wallpaperCode'>{CODE}</pre>
             <div className='wallpaperTagline'>
                 <span>front-end &amp; full-stack engineer · amman, jordan</span>
-                <span>graphic designer by degree · terminals 💻 · gaming 🎮 · art 🎨</span>
+                <span>graphic designer by degree · tech 💻 · ai enthusiast 🤖 · research 🔬 · gaming 🎮 · art 🎨</span>
             </div>
         </div>
     );
