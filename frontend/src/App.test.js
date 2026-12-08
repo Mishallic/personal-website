@@ -190,7 +190,7 @@ test('the login message link switches to the desktop', async () => {
 test('the footer About and the readme file describe this site', async () => {
     await renderApp();
     fireEvent.click(screen.getByText('About'));
-    expect(screen.getByTestId('markdown')).toHaveTextContent('terminal interface');
+    expect(screen.getByTestId('markdown')).toHaveTextContent('It opens on a small desktop');
     await click(screen.getByRole('button', {name: 'close reader'}));
     expect(screen.queryByTestId('markdown')).not.toBeInTheDocument();
     await type('cat readme');
