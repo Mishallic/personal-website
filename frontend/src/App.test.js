@@ -164,7 +164,13 @@ test('the site lands on the desktop, with a short overview', async () => {
     const overview = within(screen.getByRole('region', {name: 'overview'}));
     expect(overview.getByRole('heading', {name: 'Mishal Shomary'})).toBeInTheDocument();
     expect(overview.getByText('switchboard')).toBeInTheDocument();
-    expect(overview.queryByRole('button')).not.toBeInTheDocument(); // plain text, no links
+    expect(overview.queryByText('hos-trip-planner')).not.toBeInTheDocument();
+    expect(overview.getByRole('link', {name: 'mishal.shomary@gmail.com'})).toHaveAttribute('href', 'mailto:mishal.shomary@gmail.com');
+    const writeText = jest.fn(() => Promise.resolve());
+    Object.assign(navigator, {clipboard: {writeText}});
+    await click(overview.getByRole('button', {name: 'Copy email'}));
+    expect(writeText).toHaveBeenCalledWith('mishal.shomary@gmail.com');
+    expect(overview.getByRole('button', {name: 'Email copied'})).toBeInTheDocument();
 });
 
 test('the login message explains the terminal, offers the desktop, and goes away on clear', async () => {
