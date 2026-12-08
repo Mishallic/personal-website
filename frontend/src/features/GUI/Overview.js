@@ -13,7 +13,7 @@ const PROJECTS = [
     ['aspiration-server', 'self-hosted sign-in with social login and verifiable JWTs'],
 ];
 
-// The address opens a new email; the button beside it copies it, for people without a mail app.
+// The address as plain text, with a button beside it that copies it.
 const Email = () => {
     const [copied, setCopied] = useState(false);
     useEffect(() => {
@@ -24,7 +24,7 @@ const Email = () => {
     const copy = () => navigator.clipboard?.writeText(EMAIL).then(() => setCopied(true), () => {});
     return (
         <p className='overviewEmail'>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <span>{EMAIL}</span>
             <button className='overviewCopy' onClick={copy} aria-label={copied ? 'Email copied' : 'Copy email'}>
                 {copied ? 'copied' : 'copy'}
             </button>

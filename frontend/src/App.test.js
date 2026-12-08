@@ -165,7 +165,8 @@ test('the site lands on the desktop, with a short overview', async () => {
     expect(overview.getByRole('heading', {name: 'Mishal Shomary'})).toBeInTheDocument();
     expect(overview.getByText('switchboard')).toBeInTheDocument();
     expect(overview.queryByText('hos-trip-planner')).not.toBeInTheDocument();
-    expect(overview.getByRole('link', {name: 'mishal.shomary@gmail.com'})).toHaveAttribute('href', 'mailto:mishal.shomary@gmail.com');
+    expect(overview.getByText('mishal.shomary@gmail.com')).toBeInTheDocument();
+    expect(overview.queryByRole('link')).not.toBeInTheDocument(); // copy only, no mailto link
     const writeText = jest.fn(() => Promise.resolve());
     Object.assign(navigator, {clipboard: {writeText}});
     await click(overview.getByRole('button', {name: 'Copy email'}));
