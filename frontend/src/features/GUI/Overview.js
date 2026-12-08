@@ -1,21 +1,13 @@
-// A short overview of me, printed on the desktop behind the windows: name, experience, a few
+// A short overview in the desktop's top-right corner, behind the windows: name, experience, a few
 // projects (each opens its README) and interests. The full story lives in `about`.
 
-const EXPERIENCE = [
-    ['Nafith Logistics', 'senior full-stack engineer'],
-    ['Potato Tech', 'front-end team lead'],
-    ['Aspire Infotech', 'software engineer, Arab Bank app'],
-    ['Minagate', 'software engineer, AI gate control'],
-    ['CodeObia', 'software engineer, data platform'],
-];
-
 const PROJECTS = [
-    ['switchboard', 'AI agents working as a crew'],
-    ['rncrn8', 'an AI review panel that learns'],
-    ['piece-of-mind', 'paintings that remember'],
-    ['formhand', 'forms that fill themselves'],
-    ['aspiration-server', 'self-hosted sign-in'],
-    ['hos-trip-planner', 'truck trips, by the rules'],
+    ['switchboard', 'multi-agent orchestration over MCP, severity-gated approvals'],
+    ['rncrn8', 'multi-persona LLM review with per-persona memory and calibration'],
+    ['piece-of-mind', 'SAM 3.1 segmentation removes the painter; hash-verified frames'],
+    ['formhand', 'browser extension: field matching, LLM fill, MCP server'],
+    ['aspiration-server', 'auth server: Argon2id, RS256 JWTs via JWKS, rotating refresh tokens'],
+    ['hos-trip-planner', 'FMCSA hours-of-service engine, routing and ELD log sheets'],
 ];
 
 const INTERESTS = ['tech', 'AI', 'research', 'gaming', 'art'];
@@ -23,32 +15,23 @@ const INTERESTS = ['tech', 'AI', 'research', 'gaming', 'art'];
 const Overview = ({projects, onOpenProject, onOpenProjects}) => (
     <section className='overview' aria-label='overview'>
         <h1 className='overviewName'>Mishal Shomary</h1>
-        <p className='overviewRole'>
-            Full-stack engineer · Amman, Jordan
-            <br/>System design · technical leadership
-            <br/>Graphic designer by degree
-        </p>
 
         <h2 className='overviewHeading'>Experience</h2>
-        <p className='overviewLead'>7 years, since 2019 · logistics, banking, education, research</p>
-        <ul className='overviewList'>
-            {EXPERIENCE.map(([company, role]) => (
-                <li key={company}><span className='overviewKey'>{company}</span> {role}</li>
-            ))}
-        </ul>
+        <p>6 years, full-stack · logistics, banking, education, research</p>
 
         <h2 className='overviewHeading'>Projects</h2>
         <ul className='overviewList'>
             {PROJECTS.filter(([name]) => projects?.[name]).map(([name, what]) => (
                 <li key={name}>
-                    <button className='overviewLink' onClick={() => onOpenProject(name)}>{name}</button> {what}
+                    <button className='overviewLink' onClick={() => onOpenProject(name)}>{name}</button>
+                    <span className='overviewWhat'>{what}</span>
                 </li>
             ))}
             <li><button className='overviewMore' onClick={onOpenProjects}>all projects →</button></li>
         </ul>
 
         <h2 className='overviewHeading'>Interests</h2>
-        <p className='overviewLead'>{INTERESTS.join(' · ')}</p>
+        <p>{INTERESTS.join(' · ')}</p>
     </section>
 );
 
