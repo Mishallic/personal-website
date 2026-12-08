@@ -127,7 +127,7 @@ const CODE = [
     '    faultTolerant: true,',
     '    parameters: 300_000,',
     '    memory: "databases",',
-    '    compute: "coffee",',
+    '    compute: "Matteh",',
     '    answers: "retrieved, not hallucinated",',
     '    retries: Infinity,',
     '};',

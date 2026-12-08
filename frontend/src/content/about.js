@@ -4,7 +4,7 @@ const about = `# Mishal Shomary
 Senior full-stack engineer · 📍 Amman, Jordan
 
 👋 A resilient, fault-tolerant individual, trained on over 300 thousand parameters.
-Uses databases for memory and coffee for compute, so answers are retrieved, not hallucinated.
+Uses databases for memory and Matteh for compute, so answers are retrieved, not hallucinated.
 
 I build software end to end, and these days I build it with AI as well as for it. Since 2019 I
 have shipped work in logistics, banking, education and research, and led front-end delivery as a
