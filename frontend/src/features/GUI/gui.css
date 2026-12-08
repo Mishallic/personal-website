@@ -32,55 +32,63 @@
 
 .dock {
     position: absolute;
-    top: 30px;
-    bottom: 0;
-    left: 0;
-    width: 52px;
-    background: rgba(29, 29, 29, 0.88);
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 8px;
-    padding: 10px 8px;
-    box-sizing: border-box;
-    overflow: hidden;
+    padding: 8px 10px;
+    background: rgba(18, 20, 26, 0.72);
+    border: 1px solid rgba(147, 197, 253, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 3;
-    transition: width 0.18s ease-out, background-color 0.18s ease-out, box-shadow 0.18s ease-out;
 }
 
 .dockItem {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
+    position: relative;
     padding: 0;
     border: none;
-    border-radius: 10px;
     background: none;
     color: white;
     cursor: pointer;
-    text-align: left;
-    flex-shrink: 0;
+    border-radius: 10px;
 }
-.dockItem:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.dockItem:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
 .dockIcon {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    border-radius: 9px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.1s;
+    transition: transform 0.12s ease-out;
 }
-.dockItem:hover .dockIcon { transform: scale(1.08); }
+/* The name pops up above each icon on hover or keyboard focus. */
 .dockLabel {
-    font: 500 13px/1 'Ubuntu', 'Inter', sans-serif;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translate(-50%, 4px);
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: rgba(10, 12, 18, 0.92);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    font: 500 12px/1 'Ubuntu', 'Inter', sans-serif;
     white-space: nowrap;
+    color: #dbeafe;
     opacity: 0;
-    transform: translateX(-6px);
-    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+    pointer-events: none;
+    transition: opacity 0.12s ease-out, transform 0.12s ease-out;
 }
-.dockItem:hover .dockLabel { color: #bfdbfe; }
+@media (hover: hover) {
+    .dockItem:hover .dockIcon { transform: translateY(-3px) scale(1.06); }
+    .dockItem:hover .dockLabel { opacity: 1; transform: translate(-50%, 0); }
+}
+.dockItem:focus-visible .dockLabel { opacity: 1; transform: translate(-50%, 0); }
 .dockItem.files .dockIcon { background: #e95420; }
 .dockItem.projects .dockIcon { background: #772953; }
 .dockItem.skills .dockIcon { background: #c7511f; }
@@ -88,28 +96,28 @@
 .dockItem.about .dockIcon { background: #2c7fb8; }
 .dockItem.links .dockIcon { background: #0e8420; }
 .dockItem.readme .dockIcon { background: #6d6a67; }
-.dockItem.terminal { margin-top: auto; }
-.dockItem.terminal .dockIcon { background: #300a24; border: 1px solid #555; box-sizing: border-box; }
-/* Hovering the dock, or tabbing into it, slides it open over the desktop to show each name.
-   Only with a real pointer: on touch screens a tap would leave it stuck open. */
-@media (hover: hover) {
-    .dock:hover, .dock:focus-within {
-        width: 160px;
-        background: rgba(22, 22, 24, 0.96);
-        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);
-    }
-    .dock:hover .dockLabel, .dock:focus-within .dockLabel { opacity: 1; transform: none; }
+/* The terminal sits apart, after a thin divider. */
+.dockItem.terminal { margin-left: 9px; }
+.dockItem.terminal::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.16);
 }
+.dockItem.terminal .dockIcon { background: #300a24; border: 1px solid #555; box-sizing: border-box; }
 @media (prefers-reduced-motion: reduce) {
-    .dock, .dockLabel, .dockIcon { transition: none; }
+    .dockLabel, .dockIcon { transition: none; }
 }
 
 .desktopArea {
     position: absolute;
     top: 30px;
-    left: 52px;
+    left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 76px; /* clear of the dock */
     z-index: 1;
 }
 
@@ -149,7 +157,7 @@
     position: absolute;
     left: 7%;
     right: 7%;
-    bottom: 9%;
+    bottom: calc(9% + 64px);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -315,13 +323,14 @@
 }
 
 @media (max-width: 768px) {
-    .dock { width: 44px; gap: 6px; padding: 10px 6px; }
+    .dock { gap: 5px; padding: 6px 7px; bottom: 8px; border-radius: 13px; }
     .dockIcon { width: 32px; height: 32px; }
-    .desktopArea { left: 44px; }
+    .dockItem.terminal { margin-left: 6px; }
+    .dockItem.terminal::before { left: -6px; }
+    .desktopArea { bottom: 58px; }
     .desktopIcons { display: none; }
     .wallpaperCode { display: none; }
-    .wallpaperTagline { left: 56px; right: 12px; bottom: 28px; gap: 8px; font-size: 9px; letter-spacing: 0.12em; }
-    .wallpaperCredit { bottom: 4px; right: 6px; font-size: 9px; }
+    .wallpaperTagline { left: 16px; right: 12px; bottom: 88px; gap: 8px; font-size: 9px; letter-spacing: 0.12em; }
     .filesWindow, .editorWindow { left: 2%; top: 3%; width: 96%; height: 92%; }
     .filesSidebar { width: 110px; }
     .topBarActivities { display: none; }
