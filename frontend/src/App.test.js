@@ -10,10 +10,9 @@ jest.mock('react-markdown', () => ({children}) =>
     require('react').createElement('div', {'data-testid': 'markdown'}, children));
 jest.mock('remark-gfm', () => () => null);
 
-// Projects carry their body in `about`, blogs in `content`: both must read the same in the CLI.
+// Project rows carry their body in `about`; the CLI must read it like any bundled file.
 const rows = {
     '/projects?n=5': {data: [{name: 'portfolio', about: 'terminal styled site'}]},
-    '/blogs?n=5': {data: [{name: 'first-post', content: 'hello world'}]},
 };
 
 // Renders the app and lets the start-up metadata fetches settle.
@@ -21,7 +20,6 @@ const renderApp = async () => {
     const store = configureStore({reducer: {main: mainReducer}});
     render(<Provider store={store}><App/></Provider>);
     await waitFor(() => expect(store.getState().main.dirRoot.children.projects.children.portfolio).toBeDefined());
-    await waitFor(() => expect(store.getState().main.dirRoot.children.blog.children['first-post']).toBeDefined());
     return store;
 };
 
@@ -63,11 +61,6 @@ test('lists and reads db-backed entries whatever column holds their body', async
     expect(screen.getByText(/portfolio/)).toBeInTheDocument();
     await type('cat portfolio');
     expect(screen.getByTestId('markdown')).toHaveTextContent('terminal styled site');
-
-    await type('cd ..');
-    await type('cd blog');
-    await type('cat first-post');
-    expect(screen.getByTestId('markdown')).toHaveTextContent('hello world');
 });
 
 test('arrow keys walk the command history and restore the draft', async () => {
@@ -118,7 +111,8 @@ test('ls tells folders from files by style, without labels', async () => {
     await renderApp();
     await type('ls');
     expect(screen.getByText('projects')).toHaveClass('lsName', 'dir');
-    expect(screen.getByText('blog')).toHaveClass('lsName', 'dir');
+    expect(screen.getByText('skills')).toHaveClass('lsName', 'dir');
+    expect(screen.queryByText('blog')).not.toBeInTheDocument(); // hidden for now (SHOW_BLOG)
     expect(screen.getByText('about')).toHaveClass('lsName', 'file');
     expect(screen.getByText('links')).toHaveClass('lsName', 'file');
     expect(screen.queryByText('folder')).not.toBeInTheDocument();
@@ -187,7 +181,7 @@ test('the footer About and the readme file describe this site', async () => {
     expect(screen.getByTestId('markdown')).toHaveTextContent('github.com/Mishallic/personal-website');
 });
 
-test('about, links, projects, blog and quit work as shortcuts from anywhere', async () => {
+test('about, links, projects, skills and quit work as shortcuts from anywhere', async () => {
     const store = await renderApp();
     await type('cd projects');
     await type('about');
@@ -200,8 +194,8 @@ test('about, links, projects, blog and quit work as shortcuts from anywhere', as
     await type('readme');
     expect(screen.getByTestId('markdown')).toHaveTextContent('About this site');
     await type('quit');
-    await type('blog');
-    expect(store.getState().main.pwdPath).toBe('root/blog');
+    await type('skills');
+    expect(store.getState().main.pwdPath).toBe('root/skills');
     await type('projects');
     expect(store.getState().main.pwdPath).toBe('root/projects');
 });

@@ -1,4 +1,6 @@
-export const availableCmds = [
+import {SHOW_BLOG} from "../../store/structure";
+
+const allCmds = [
     "\n",
     "cd",
     "ls",
@@ -19,3 +21,5 @@ export const availableCmds = [
     "links",
     "readme"
 ];
+
+export const availableCmds = SHOW_BLOG ? allCmds : allCmds.filter(cmd => cmd !== 'blog');

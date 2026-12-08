@@ -3,6 +3,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {timestamp} from "../../helpers/timestamp";
 import {availableCmds} from "./availableCMDS";
 import {fileContent} from "../../store/main/entries";
+import {SHOW_BLOG} from "../../store/structure";
 import {
     addLog,
     changePath,
@@ -15,7 +16,7 @@ import {
     switchMode
 } from "../../store/main/mainSlice";
 
-const HELP_ITEMS = [
+const ALL_HELP_ITEMS = [
     {usage: 'ls [dir]', description: 'list the current directory, or dir'},
     {usage: 'cd <dir>', description: 'enter a directory; cd .. goes up, cd alone returns to the root'},
     {usage: 'cat <file>', description: 'open a file in the reader'},
@@ -30,6 +31,7 @@ const HELP_ITEMS = [
     {usage: 'gui', description: 'switch to the desktop version'},
     {usage: 'help', description: 'this list (also: !)'},
 ];
+const HELP_ITEMS = SHOW_BLOG ? ALL_HELP_ITEMS : ALL_HELP_ITEMS.filter(item => item.usage !== 'blog');
 const HELP_NOTE = '💡 Tab completes names, ↑ and ↓ browse the command history.';
 const TARGET_CMDS = ["cd", "ls", "cat"];
 const splitCmd = (cmd) => cmd.trim().split(/\s+/);

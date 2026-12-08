@@ -20,7 +20,7 @@ one click away in the footer.
 
 - **Terminal.** A prompt with a blinking block cursor, a bounded command history, Tab completion that only
   offers what the command can act on, and `ls` that colours folders the Ubuntu way.
-- **Commands.** `ls`, `cd`, `cat`, `close`, `clear`, `help`, plus shortcuts `about`, `projects`, `blog`,
+- **Commands.** `ls`, `cd`, `cat`, `close`, `clear`, `help`, plus shortcuts `about`, `projects`, `skills`,
   `links`, `readme` and `gui`. Every command has a one-line description in `help`.
 - **Reader.** Files open in a side panel with proper reading typography (Inter, a measured line width,
   styled headings, tables and code). It renders markdown.
@@ -60,7 +60,7 @@ cp backend/.example.env backend/.env         # API settings, DB_HOST=mysql insid
 docker compose -f docker-compose.local.yml up --build
 ```
 
-**Frontend only** (no database: the blog stays empty, projects come from the bundled list):
+**Frontend only** (no database: projects come from the bundled list):
 
 ```sh
 cd frontend && npm install && npm start
@@ -81,7 +81,7 @@ Every push to `main` runs `.github/workflows/pages.yml`: it installs the fronten
 it with `PUBLIC_URL=/personal-website` and publishes `frontend/build` to GitHub Pages. One-time setup:
 **Settings → Pages → Source: GitHub Actions**.
 
-Pages serves static files only, so the Express API is not deployed: the blog stays empty and projects come
+Pages serves static files only, so the Express API is not deployed: projects come
 from the bundled list. The backend still runs locally with Docker Compose.
 
 ## ✍️ Editing the content
@@ -90,7 +90,7 @@ from the bundled list. The backend still runs locally with Docker Compose.
 |---|---|
 | `about`, `links`, `readme` pages | `frontend/src/content/about.js`, `links.js`, `readme.js` (markdown strings) |
 | `projects` | `frontend/src/content/projects.json`, generated from the pinned repos (see below) |
-| Blog posts | the `blog` table in MySQL (`name`, `content`) |
+| Blog posts | hidden for now (`SHOW_BLOG` in `frontend/src/store/structure.js`); posts live in the `blog` table in MySQL |
 | Colours | CSS variables at the top of `frontend/src/index.css` |
 | Icons | rendered from `frontend/public/icon.svg` |
 | Wallpaper | `frontend/src/features/GUI/Wallpaper.js` (palette and code overlay at the top) |

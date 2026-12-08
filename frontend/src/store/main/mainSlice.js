@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {structure} from "../structure.js";
+import {structure, SHOW_BLOG} from "../structure.js";
 import {addEntry, fetchBlogs, fetchProjects} from "./apis";
 import {resolvePath, toEntries} from "./entries";
 
@@ -190,7 +190,7 @@ export const cmdTrigger = () => dispatch => dispatch(triggerCMD());
 
 export const getMetadata = () => dispatch => {
     dispatch(getProjects());
-    dispatch(getBlogs());
+    if (SHOW_BLOG) dispatch(getBlogs());
 }
 const getProjects = () => (dispatch, getState) => {
     fetchProjects()
