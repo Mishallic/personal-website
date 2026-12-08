@@ -29,7 +29,7 @@ app.use((err, req, res, next) => {
 
 module.exports = app;
 
-// `npm start` runs this file directly. Serverless hosts import the app instead (see api/index.js).
+// `npm start` runs this file directly; it also exports the app so other hosts can import it.
 if (require.main === module) {
     config.assertComplete();
     app.listen(config.port, () => {

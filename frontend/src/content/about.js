@@ -3,7 +3,8 @@ const about = `# Mishal AlShomary
 
 Senior front-end & full-stack engineer · 📍 Amman, Jordan
 
-👋 A resilient, fault-tolerant individual, trained on over 300 thousand parameters. Uses databases.
+👋 A resilient, fault-tolerant individual, trained on over 300 thousand parameters.
+Uses databases for memory and coffee for compute, so answers are retrieved, not hallucinated.
 
 I build software end to end, and these days I build it with AI as well as for it. Since 2019 I
 have shipped work in logistics, banking, education and research, and led front-end delivery as a
@@ -39,6 +40,9 @@ left a mark. Type \`help\` to see what it can do.
 - **piece-of-mind** (Python, SAM 3.1, Muse Spark): film yourself painting and the footage
   becomes the painting's memory, with the painter removed. Every output pixel comes from the
   camera, and a script checks that. Built for the Meta Global AI Developer Hackathon.
+- **switchboard** (TypeScript, MCP): runs a crew of AI agents (Claude Code, ChatGPT, Gemini,
+  DeepSeek) that message each other, share a task board and keep working without you. Anything
+  risky waits for an admin you choose.
 - **rncrn8** (Python, MCP): a review panel of AI personas, each with its own memory, that review
   your work separately, argue it out and learn from what turns out true.
 - **formhand** (TypeScript): a browser extension that fills web forms from pasted text, your AI

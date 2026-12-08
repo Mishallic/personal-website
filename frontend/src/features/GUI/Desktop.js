@@ -65,8 +65,9 @@ const Desktop = () => {
             <TopBar app={app}/>
             <nav className='dock' aria-label='dock'>
                 {dock.map(item => (
-                    <button key={item.id} className={`dockItem ${item.id}`} title={item.label} aria-label={item.label} onClick={item.action}>
-                        <Icon name={item.icon} size={20}/>
+                    <button key={item.id} className={`dockItem ${item.id}`} aria-label={item.label} onClick={item.action}>
+                        <span className='dockIcon'><Icon name={item.icon} size={20}/></span>
+                        <span className='dockLabel' aria-hidden='true'>{item.label}</span>
                     </button>
                 ))}
             </nav>

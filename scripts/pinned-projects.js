@@ -12,7 +12,7 @@ const USER = process.argv[2] || 'Mishallic';
 const OUT = path.join(__dirname, '..', 'frontend', 'src', 'content', 'projects.json');
 const README_MAX = 8000;
 // Repositories listed after the pinned ones (GitHub pins at most six).
-const EXTRA_REPOS = ['hos-trip-planner', 'freight-rate', 'weegood', 'daily-gallery'];
+const EXTRA_REPOS = ['switchboard', 'hos-trip-planner', 'freight-rate', 'weegood', 'daily-gallery'];
 const headers = {
     'User-Agent': 'personal-website-content',
     Accept: 'application/vnd.github+json',

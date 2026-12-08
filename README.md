@@ -1,6 +1,6 @@
 # personal-website
 
-My portfolio, with a terminal interface. 🖥️ Visit it at **[personal-website-blue-nu-23.vercel.app](https://personal-website-blue-nu-23.vercel.app)**.
+My portfolio, with a terminal interface. 🖥️ Visit it at **[mishallic.github.io/personal-website](https://mishallic.github.io/personal-website/)**.
 
 It works like a Linux shell: `ls`, `cd`, `cat`, Tab completion and ↑ / ↓ history. Type `help` for the full list.
 Not a programmer? A small Ubuntu-like desktop shows the same content with a Files window and a text editor,
@@ -25,7 +25,7 @@ one click away in the footer.
 - **Reader.** Files open in a side panel with proper reading typography (Inter, a measured line width,
   styled headings, tables and code). It renders markdown.
 - **Desktop mode.** Top bar with a clock, a dock, a Files window that browses the same directory tree,
-  and a Text Editor window for files. The wallpaper is one of two Rubick images, picked per visit.
+  and a Text Editor window for files. The wallpaper is a generative flow field in blue on black, drawn fresh on every visit.
 - **Content from GitHub.** The `projects` directory is generated from the repositories pinned on my
   profile plus a short extra list in the script, README included, so the site works without a database.
 - **Responsive.** The reader stacks under the terminal on phones; the desktop fills the screen.
@@ -36,7 +36,7 @@ one click away in the footer.
 |---|---|
 | `frontend/` | React (Create React App), Redux Toolkit, plain CSS, react-markdown + remark-gfm |
 | `backend/` | Node.js, Express, MySQL (mysql2). Serves `/projects`, `/blogs` and `/log` |
-| `api/` + `vercel.json` | Vercel deployment: the frontend as a static site, the backend as a serverless function |
+| `.github/workflows/pages.yml` | Builds the frontend and publishes it to GitHub Pages on every push to `main` |
 | `scripts/` | Content tooling (the pinned-projects generator) |
 | `docker-compose*.yml` | Local full stack: frontend, API, MySQL and adminer |
 
@@ -75,16 +75,14 @@ npm start
 
 **Tests:** `cd frontend && CI=true npm test` (19 tests across the CLI, the store and the desktop).
 
-## ☁️ Deploy on Vercel
+## ☁️ Deploy on GitHub Pages
 
-The repo root is the Vercel project root. `vercel.json` builds `frontend/` into a static site and exposes
-`backend/app.js` through `api/index.js`; rewrites map `/projects`, `/blogs` and `/log` to it.
+Every push to `main` runs `.github/workflows/pages.yml`: it installs the frontend, runs the tests, builds
+it with `PUBLIC_URL=/personal-website` and publishes `frontend/build` to GitHub Pages. One-time setup:
+**Settings → Pages → Source: GitHub Actions**.
 
-1. Import the repository on vercel.com, or run `vercel` in the repo root.
-2. Add the environment variables from `backend/.example.env` to the project (`DB_HOST`, `DB_PORT`,
-   `DB_USER`, `DB_PASSWORD`, `DB_DATABASE`), pointing at a MySQL instance reachable from Vercel. Without
-   them the site still deploys; the API answers 500 for database-backed routes and the blog stays empty.
-3. Deploy. Production deployments build from `main`.
+Pages serves static files only, so the Express API is not deployed: the blog stays empty and projects come
+from the bundled list. The backend still runs locally with Docker Compose.
 
 ## ✍️ Editing the content
 
@@ -95,7 +93,7 @@ The repo root is the Vercel project root. `vercel.json` builds `frontend/` into 
 | Blog posts | the `blog` table in MySQL (`name`, `content`) |
 | Colours | CSS variables at the top of `frontend/src/index.css` |
 | Icons | rendered from `frontend/public/icon.svg` |
-| Wallpapers | `frontend/public/wallpaper/`, listed in `frontend/src/features/GUI/Wallpaper.js` |
+| Wallpaper | `frontend/src/features/GUI/Wallpaper.js` (palette and code overlay at the top) |
 
 Refresh the projects (metadata and README of each pinned repository, plus `EXTRA_REPOS` in the script):
 
@@ -107,5 +105,4 @@ The token is optional but avoids GitHub's limit of 60 anonymous requests per hou
 
 ## 🙏 Credits
 
-- Rubick artwork © Valve (Dota 2), used on the desktop wallpaper.
 - Fonts: Azeret Mono, Inter and Ubuntu via Google Fonts.

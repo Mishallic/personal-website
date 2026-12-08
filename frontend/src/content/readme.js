@@ -14,8 +14,8 @@ It works like a Linux shell: \`ls\`, \`cd\`, \`cat\`, Tab completion and ↑ / �
 
 - **Front-end:** React, Redux Toolkit, plain CSS, markdown rendering with react-markdown
 - **Back-end:** Node.js, Express, MySQL
-- **Infrastructure:** Docker and Docker Compose for local development; Vercel for hosting, with the
-  front-end as a static site and the API as a serverless function
+- **Infrastructure:** Docker and Docker Compose for local development; GitHub Pages for hosting,
+  built and published by GitHub Actions on every push
 
 ## 🏗️ Architecture
 
@@ -27,7 +27,8 @@ It works like a Linux shell: \`ls\`, \`cd\`, \`cat\`, Tab completion and ↑ / �
 - **Store:** Redux Toolkit; holds the directory tree, the working directory, the command history
   queue and the reader state.
 - **Content:** \`about\`, \`links\` and this page are bundled with the app; \`projects\` is generated
-  from my GitHub repositories; \`skills\` lists the skills I publish for AI agents; blog posts come from the database when one is connected.
+  from my GitHub repositories; \`skills\` lists the skills I publish for AI agents; blog posts
+  come from the database when one is connected (locally; the hosted site is static).
 
 Source: [github.com/Mishallic/personal-website](https://github.com/Mishallic/personal-website)
 `;

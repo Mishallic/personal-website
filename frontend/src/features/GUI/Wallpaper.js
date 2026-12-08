@@ -1,38 +1,172 @@
-// Desktop wallpaper: a Rubick poster with his spells written as faint code. Artwork © Valve.
-export const WALLPAPERS = ['rubick-trailer.jpg', 'rubick-stargazer.jpg'];
+import {useEffect, useRef} from "react";
 
-// Picked once per page load, so every visit gets one of the two at random.
-export const picked = WALLPAPERS[Math.floor(Math.random() * WALLPAPERS.length)];
+// Desktop wallpaper: a generative flow field, drawn once per visit. Thousands of particles follow a
+// smooth noise field and leave faint blue trails on black, like a long-exposure photo of light.
+// Each page load gets a new seed, so no two visits draw the same picture.
+
+const PALETTE = [
+    [30, 58, 138],   // deep navy
+    [37, 99, 235],   // trust blue
+    [56, 189, 248],  // sky
+    [14, 116, 144],  // teal-blue
+];
+const HIGHLIGHT = [224, 242, 254]; // the rare near-white thread
+
+// Small seeded random generator (mulberry32), so a seed fully describes a picture.
+const rng = (seed) => () => {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+// A smooth angle field: a few layered sine waves with random phases and frequencies.
+const makeField = (rand) => {
+    const waves = Array.from({length: 4}, (_, i) => ({
+        fx: (0.6 + rand() * 1.6) * (i + 1) * 0.0011,
+        fy: (0.6 + rand() * 1.6) * (i + 1) * 0.0011,
+        px: rand() * Math.PI * 2,
+        py: rand() * Math.PI * 2,
+        amp: 1 / (i + 1),
+    }));
+    const twist = 1.4 + rand() * 1.6;
+    return (x, y) => {
+        let v = 0;
+        for (const w of waves) v += w.amp * Math.sin(x * w.fx + w.px + Math.cos(y * w.fy + w.py) * twist);
+        return v * Math.PI;
+    };
+};
+
+const isTestEnv = () => typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
+
+function draw(canvas, seed, animate) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const rand = rng(seed);
+    const field = makeField(rand);
+
+    // Black base with a faint blue glow off-centre, placed by the seed.
+    ctx.fillStyle = '#03050a';
+    ctx.fillRect(0, 0, w, h);
+    const gx = w * (0.55 + rand() * 0.3), gy = h * (0.2 + rand() * 0.4);
+    const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.7);
+    glow.addColorStop(0, 'rgba(37, 99, 235, 0.16)');
+    glow.addColorStop(0.5, 'rgba(30, 58, 138, 0.06)');
+    glow.addColorStop(1, 'rgba(3, 5, 10, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Particles start more densely near the glow, so the light has a centre of gravity.
+    const count = Math.round(Math.min(2600, (w * h) / 650));
+    const particles = Array.from({length: count}, () => {
+        const near = rand() < 0.55;
+        const x = near ? gx + (rand() - 0.5) * w * 0.9 : rand() * w;
+        const y = near ? gy + (rand() - 0.5) * h * 0.9 : rand() * h;
+        const highlight = rand() < 0.012;
+        const [r, g, b] = highlight ? HIGHLIGHT : PALETTE[Math.floor(rand() * PALETTE.length)];
+        return {
+            x, y, life: 60 + Math.floor(rand() * 160),
+            speed: 0.8 + rand() * 1.4,
+            width: highlight ? 1.1 : 0.4 + rand() * 0.8,
+            color: `rgba(${r}, ${g}, ${b}, ${highlight ? 0.5 : 0.05 + rand() * 0.12})`,
+        };
+    });
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    const step = () => {
+        let alive = 0;
+        for (const p of particles) {
+            if (p.life <= 0) continue;
+            const a = field(p.x, p.y);
+            const nx = p.x + Math.cos(a) * p.speed, ny = p.y + Math.sin(a) * p.speed;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.width;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(nx, ny);
+            ctx.stroke();
+            p.x = nx;
+            p.y = ny;
+            p.life--;
+            alive++;
+        }
+        return alive;
+    };
+
+    if (!animate) {
+        while (step()) { /* draw the whole picture at once */ }
+        return () => {};
+    }
+    // Draw a few steps per frame, so the trails grow in over a few seconds and then stop.
+    let frame;
+    const tick = () => {
+        let alive = 0;
+        for (let i = 0; i < 3; i++) alive = step();
+        if (alive) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+}
 
 const CODE = [
-    '// the grand magus of the codebase',
-    'function spellSteal(spell) {',
-    '    return structuredClone(spell);   // git clone, basically',
-    '}',
-    'const lastCast = enemy.history.at(-1);',
-    'const stolen = spellSteal(lastCast);',
-    '',
-    'telekinesis.lift(target).then(throwAt(cursor));',
-    'fadeBolt.bounce(targets).forEach(t => t.damage -= 25);',
-    'const NullField = () => null;',
-    '',
-    'while (fight.ongoing) {',
-    '    steal(); cast(); repeat();',
-    '}',
-    'export default Rubick;',
+    '// mishal.config.js',
+    'export default {',
+    '    type: "individual",',
+    '    resilient: true,',
+    '    faultTolerant: true,',
+    '    parameters: 300_000,',
+    '    memory: "databases",',
+    '    compute: "coffee",',
+    '    answers: "retrieved, not hallucinated",',
+    '    retries: Infinity,',
+    '};',
 ].join('\n');
 
-const Wallpaper = () => (
-    <div className='wallpaper' aria-hidden='true' data-wallpaper={picked}
-         style={{backgroundImage: `url(${process.env.PUBLIC_URL}/wallpaper/${picked})`}}>
-        <div className='wallpaperShade'/>
-        <pre className='wallpaperCode'>{CODE}</pre>
-        <div className='wallpaperTagline'>
-            <span>front-end &amp; full-stack engineer · react · next.js · node.js · amman, jordan</span>
-            <span>graphic designer by degree · terminals 💻 · dota 2 🎮 · chess ♟️ · horses 🐎 · music 🎵</span>
+const Wallpaper = () => {
+    const canvasRef = useRef(null);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas || isTestEnv()) return;
+        const seed = Math.floor(Math.random() * 2 ** 31);
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        let stop = draw(canvas, seed, !reduced);
+        // Redraw the same picture (same seed) at the new size, without animating again.
+        let timer;
+        const onResize = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                stop();
+                stop = draw(canvas, seed, false);
+            }, 200);
+        };
+        window.addEventListener('resize', onResize);
+        return () => {
+            stop();
+            clearTimeout(timer);
+            window.removeEventListener('resize', onResize);
+        };
+    }, []);
+
+    return (
+        <div className='wallpaper' aria-hidden='true'>
+            <canvas ref={canvasRef} className='wallpaperCanvas'/>
+            <div className='wallpaperShade'/>
+            <pre className='wallpaperCode'>{CODE}</pre>
+            <div className='wallpaperTagline'>
+                <span>front-end &amp; full-stack engineer · react · next.js · node.js · amman, jordan</span>
+                <span>graphic designer by degree · terminals 💻 · dota 2 🎮 · chess ♟️ · horses 🐎 · music 🎵</span>
+            </div>
         </div>
-        <div className='wallpaperCredit'>Rubick, Dota 2. Artwork © Valve</div>
-    </div>
-);
+    );
+};
 
 export default Wallpaper;
