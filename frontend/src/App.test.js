@@ -105,13 +105,14 @@ test('pinned github projects are readable without a backend', async () => {
     expect(screen.getByText(new RegExp(first.name))).toBeInTheDocument();
     await type(`cat ${first.name}`);
     expect(screen.getByTestId('markdown')).toHaveTextContent(first.url);
+    await type('cat agent-skills'); // bundled next to the GitHub projects
+    expect(screen.getByTestId('markdown')).toHaveTextContent('Proof of Done');
 });
 
 test('ls tells folders from files by style, without labels', async () => {
     await renderApp();
     await type('ls');
     expect(screen.getByText('projects')).toHaveClass('lsName', 'dir');
-    expect(screen.getByText('skills')).toHaveClass('lsName', 'dir');
     expect(screen.queryByText('blog')).not.toBeInTheDocument(); // hidden for now (SHOW_BLOG)
     expect(screen.getByText('about')).toHaveClass('lsName', 'file');
     expect(screen.getByText('links')).toHaveClass('lsName', 'file');
@@ -181,7 +182,7 @@ test('the footer About and the readme file describe this site', async () => {
     expect(screen.getByTestId('markdown')).toHaveTextContent('github.com/Mishallic/personal-website');
 });
 
-test('about, links, projects, skills and quit work as shortcuts from anywhere', async () => {
+test('about, links, projects and quit work as shortcuts from anywhere', async () => {
     const store = await renderApp();
     await type('cd projects');
     await type('about');
@@ -194,8 +195,6 @@ test('about, links, projects, skills and quit work as shortcuts from anywhere', 
     await type('readme');
     expect(screen.getByTestId('markdown')).toHaveTextContent('About this site');
     await type('quit');
-    await type('skills');
-    expect(store.getState().main.pwdPath).toBe('root/skills');
     await type('projects');
     expect(store.getState().main.pwdPath).toBe('root/projects');
 });

@@ -16,7 +16,6 @@ const allCmds = [
 
     "about",
     "projects",
-    "skills",
     "blog",
     "links",
     "readme"

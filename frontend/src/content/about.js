@@ -61,7 +61,7 @@ left a mark. Type \`help\` to see what it can do.
 
 Skills I write for AI agents, published on Agensi. One makes the agent prove it finished, one
 automates a process (or says it isn't worth it), and a few hire it into a small business's back
-office, sales and customer support. \`cd skills\` to see them.
+office, sales and customer support. \`cat agent-skills\` in projects to see them.
 
 ## 🎓 Certifications and education
 

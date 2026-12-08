@@ -20,7 +20,7 @@ one click away in the footer.
 
 - **Terminal.** A prompt with a blinking block cursor, a bounded command history, Tab completion that only
   offers what the command can act on, and `ls` that colours folders the Ubuntu way.
-- **Commands.** `ls`, `cd`, `cat`, `close`, `clear`, `help`, plus shortcuts `about`, `projects`, `skills`,
+- **Commands.** `ls`, `cd`, `cat`, `close`, `clear`, `help`, plus shortcuts `about`, `projects`,
   `links`, `readme` and `gui`. Every command has a one-line description in `help`.
 - **Reader.** Files open in a side panel with proper reading typography (Inter, a measured line width,
   styled headings, tables and code). It renders markdown.
@@ -89,7 +89,7 @@ from the bundled list. The backend still runs locally with Docker Compose.
 | What | Where |
 |---|---|
 | `about`, `links`, `readme` pages | `frontend/src/content/about.js`, `links.js`, `readme.js` (markdown strings) |
-| `projects` | `frontend/src/content/projects.json`, generated from the pinned repos (see below) |
+| `projects` | `frontend/src/content/projects.json`, generated from the pinned repos (see below), plus `agent-skills` from `frontend/src/content/skills.js` |
 | Blog posts | hidden for now (`SHOW_BLOG` in `frontend/src/store/structure.js`); posts live in the `blog` table in MySQL |
 | Colours | CSS variables at the top of `frontend/src/index.css` |
 | Icons | rendered from `frontend/public/icon.svg` |

@@ -1,5 +1,5 @@
 import pinnedProjects from "../content/projects.json";
-import aiSkills from "../content/skills.json";
+import skills from "../content/skills";
 import about from "../content/about";
 import links from "../content/links";
 import readme from "../content/readme";
@@ -29,12 +29,7 @@ export const structure = {
             "projects": {
                 "type": "dir",
                 "child_type": CHILD_TYPE.FILE,
-                "children": fileEntries(pinnedProjects)
-            },
-            "skills": {
-                "type": "dir",
-                "child_type": CHILD_TYPE.FILE,
-                "children": fileEntries(aiSkills)
+                "children": fileEntries([...pinnedProjects, {name: "agent-skills", content: skills}])
             },
             ...(SHOW_BLOG ? {
                 "blog": {

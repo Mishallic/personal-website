@@ -91,7 +91,6 @@
 .dockItem:focus-visible .dockLabel { opacity: 1; transform: translate(-50%, 0); }
 .dockItem.files .dockIcon { background: #e95420; }
 .dockItem.projects .dockIcon { background: #772953; }
-.dockItem.skills .dockIcon { background: #c7511f; }
 .dockItem.blog .dockIcon { background: #5e2750; }
 .dockItem.about .dockIcon { background: #2c7fb8; }
 .dockItem.links .dockIcon { background: #0e8420; }
