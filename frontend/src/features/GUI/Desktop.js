@@ -73,9 +73,7 @@ const Desktop = () => {
                 ))}
             </nav>
             <main className='desktopArea'>
-                <Overview projects={dirRoot.children.projects.children}
-                          onOpenProject={name => openFile(name, dirRoot.children.projects.children[name])}
-                          onOpenProjects={() => openFolder('root/projects')}/>
+                <Overview/>
                 <div className='desktopIcons' data-testid='desktop-icons'>
                     <button className='desktopIcon' onClick={() => openFolder('root')}>
                         <Icon name='home' size={28}/>

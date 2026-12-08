@@ -172,7 +172,7 @@
     position: absolute;
     right: 36px;
     top: 4%;
-    width: 400px;
+    width: 440px;
     padding: 18px 20px;
     border-radius: 12px;
     background: rgba(3, 5, 10, 0.55);
@@ -184,32 +184,20 @@
 .overview p { margin: 0; color: #e2e8f0; }
 .overviewName {
     margin: 0;
-    font: 600 26px/1.1 'Inter', sans-serif;
-    letter-spacing: -0.01em;
-    color: #eff6ff;
+    font: 500 15px/1.2 'Inter', sans-serif;
+    letter-spacing: 0.01em;
+    color: #cbd5e1;
 }
 .overviewHeading {
-    margin: 16px 0 6px;
+    margin: 14px 0 6px;
     font: 600 10px/1 'Azeret Mono', monospace;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: #60a5fa;
 }
 .overviewList li { padding: 3px 0; }
-.overviewLink, .overviewMore {
-    display: block;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font: 500 12.5px/1.4 'Azeret Mono', monospace;
-    color: #93c5fd;
-    text-align: left;
-}
-.overviewWhat { display: block; color: #94a3b8; font-size: 12px; line-height: 1.4; }
-.overviewLink:hover, .overviewMore:hover { color: #e0f2fe; text-decoration: underline; text-underline-offset: 3px; }
-.overviewLink:focus-visible, .overviewMore:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; border-radius: 3px; }
-.overviewMore { margin-top: 4px; color: #60a5fa; }
+.overviewProject { display: block; font: 500 12.5px/1.4 'Azeret Mono', monospace; color: #93c5fd; }
+.overviewWhat { display: block; color: #94a3b8; font-size: 12px; line-height: 1.4; text-wrap: pretty; }
 /* Where the code on the left and the overview on the right would meet, the code gives way. */
 @media (max-width: 1100px) { .wallpaperCode { display: none; } }
 @media (max-height: 760px) {
@@ -381,7 +369,6 @@
     .desktopIcons { display: none; }
     .wallpaperCode { display: none; }
     .overview { left: 12px; right: 12px; top: 10px; width: auto; max-height: calc(100% - 170px); overflow-y: auto; padding: 14px 16px; }
-    .overviewName { font-size: 22px; }
     .wallpaperTagline { left: 16px; right: 12px; bottom: 88px; gap: 8px; font-size: 9px; letter-spacing: 0.12em; }
     .filesWindow, .editorWindow { left: 2%; top: 3%; width: 96%; height: 92%; }
     .filesSidebar { width: 110px; }

@@ -155,7 +155,7 @@ test('GUI Version opens the desktop, which browses the same tree, and Terminal r
     await click(screen.getByRole('button', {name: 'Terminal'}));
 });
 
-test('the site lands on the desktop, with an overview whose projects open', async () => {
+test('the site lands on the desktop, with a short overview', async () => {
     window.history.replaceState(null, '', '/');
     const store = configureStore({reducer: {main: mainReducer}});
     render(<Provider store={store}><App/></Provider>);
@@ -163,10 +163,8 @@ test('the site lands on the desktop, with an overview whose projects open', asyn
     expect(screen.queryByRole('textbox', {name: 'command'})).not.toBeInTheDocument();
     const overview = within(screen.getByRole('region', {name: 'overview'}));
     expect(overview.getByRole('heading', {name: 'Mishal Shomary'})).toBeInTheDocument();
-    await click(overview.getByRole('button', {name: 'switchboard'}));
-    expect(screen.getByRole('dialog', {name: 'switchboard - Text Editor'})).toBeInTheDocument();
-    await click(overview.getByRole('button', {name: 'all projects →'}));
-    expect(screen.getByRole('dialog', {name: 'projects'})).toBeInTheDocument();
+    expect(overview.getByText('switchboard')).toBeInTheDocument();
+    expect(overview.queryByRole('button')).not.toBeInTheDocument(); // plain text, no links
 });
 
 test('the login message explains the terminal, offers the desktop, and goes away on clear', async () => {
