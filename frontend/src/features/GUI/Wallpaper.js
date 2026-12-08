@@ -43,7 +43,8 @@ const isTestEnv = () => typeof navigator !== 'undefined' && /jsdom/i.test(naviga
 function draw(canvas, seed, animate) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return () => {};
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // At least 1.5x the screen's resolution, so hairline strands stay smooth on ordinary displays too.
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2);
     const w = canvas.clientWidth, h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -75,42 +76,44 @@ function draw(canvas, seed, animate) {
             x, y, life: 60 + Math.floor(rand() * 160),
             speed: 0.8 + rand() * 1.4,
             width: highlight ? 1.1 : 0.4 + rand() * 0.8,
-            color: `rgba(${r}, ${g}, ${b}, ${highlight ? 0.5 : 0.05 + rand() * 0.12})`,
+            color: `rgba(${r}, ${g}, ${b}, ${highlight ? 0.7 : 0.09 + rand() * 0.2})`,
         };
     });
 
     ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    const step = () => {
+    // Flat ends and one continuous line per strand per frame: overlapping round ends doubled the
+    // brightness at every join and made the strands look beaded.
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'round';
+    // Advance every strand by up to `steps`, drawing each strand's new stretch as a single line.
+    const advance = (steps) => {
         let alive = 0;
         for (const p of particles) {
             if (p.life <= 0) continue;
-            const a = field(p.x, p.y);
-            const nx = p.x + Math.cos(a) * p.speed, ny = p.y + Math.sin(a) * p.speed;
             ctx.strokeStyle = p.color;
             ctx.lineWidth = p.width;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
-            ctx.lineTo(nx, ny);
+            for (let i = 0; i < steps && p.life > 0; i++, p.life--) {
+                const a = field(p.x, p.y);
+                p.x += Math.cos(a) * p.speed;
+                p.y += Math.sin(a) * p.speed;
+                ctx.lineTo(p.x, p.y);
+            }
             ctx.stroke();
-            p.x = nx;
-            p.y = ny;
-            p.life--;
-            alive++;
+            if (p.life > 0) alive++;
         }
         return alive;
     };
 
     if (!animate) {
-        while (step()) { /* draw the whole picture at once */ }
+        advance(Infinity); // the whole picture at once, every strand one unbroken line
         return () => {};
     }
-    // Draw a few steps per frame, so the trails grow in over a few seconds and then stop.
+    // A few steps per frame, so the trails grow in over a few seconds and then stop.
     let frame;
     const tick = () => {
-        let alive = 0;
-        for (let i = 0; i < 3; i++) alive = step();
-        if (alive) frame = requestAnimationFrame(tick);
+        if (advance(3)) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
