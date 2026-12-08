@@ -1,10 +1,10 @@
 # personal-website
 
-My portfolio, with a terminal interface. 🖥️ Visit it at **[mishallic.github.io/personal-website](https://mishallic.github.io/personal-website/)**.
+My portfolio: a small Ubuntu-like desktop with a terminal behind it. 🖥️ Visit it at **[mishallic.github.io/personal-website](https://mishallic.github.io/personal-website/)**.
 
-It works like a Linux shell: `ls`, `cd`, `cat`, Tab completion and ↑ / ↓ history. Type `help` for the full list.
-Not a programmer? A small Ubuntu-like desktop shows the same content with a Files window and a text editor,
-one click away in the footer.
+It lands on the desktop, where a short overview (experience, projects, interests) sits on the wallpaper
+and a dock opens Files and a text editor. The Terminal icon (or `#cli` in the url) opens a shell that works
+like Linux: `ls`, `cd`, `cat`, Tab completion and ↑ / ↓ history. Type `help` for the full list.
 
 ## 📸 Screenshots
 
@@ -24,7 +24,7 @@ one click away in the footer.
   `links`, `readme` and `gui`. Every command has a one-line description in `help`.
 - **Reader.** Files open in a side panel with proper reading typography (Inter, a measured line width,
   styled headings, tables and code). It renders markdown.
-- **Desktop mode.** Top bar with a clock, a dock, a Files window that browses the same directory tree,
+- **Desktop mode** (the landing page). Top bar with a clock, the overview on the wallpaper, a dock, a Files window that browses the same directory tree,
   and a Text Editor window for files. The wallpaper is a generative flow field in blue on black, drawn fresh on every visit.
 - **Content from GitHub.** The `projects` directory is generated from the repositories pinned on my
   profile plus a short extra list in the script, README included, so the site works without a database.

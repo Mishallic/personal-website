@@ -1,9 +1,9 @@
 // Content of the `readme` file, also opened by the footer's About link. Markdown, rendered by the reader.
 const readme = `# About this site
 
-A portfolio with a terminal interface, built to give a perspective on who I am, my work and my
-interests. Two reasons it is a terminal: I love terminals, and Google's foobar screening process
-was an inspiration.
+A portfolio built to give a perspective on who I am, my work and my interests. It opens on a small
+desktop; behind it is a terminal, for two reasons: I love terminals, and Google's foobar screening
+process was an inspiration.
 
 ## ⌨️ How to use
 

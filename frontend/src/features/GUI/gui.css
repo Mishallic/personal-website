@@ -140,31 +140,72 @@
     inset: 0;
     background:
         linear-gradient(to top, rgba(3, 5, 10, 0.85) 0%, rgba(3, 5, 10, 0.35) 30%, rgba(3, 5, 10, 0) 55%),
-        linear-gradient(to right, rgba(3, 5, 10, 0.45) 0%, rgba(3, 5, 10, 0) 45%);
+        linear-gradient(to right, rgba(3, 5, 10, 0.7) 0%, rgba(3, 5, 10, 0.35) 30%, rgba(3, 5, 10, 0) 55%);
 }
 .wallpaperCode {
     position: absolute;
-    left: 17%;
-    top: 7%;
+    right: 6%;
+    top: 8%;
     margin: 0;
     font: 13px/1.75 'Azeret Mono', monospace;
     color: rgba(147, 197, 253, 0.3);
     white-space: pre;
 }
-/* Two quiet lines about the person: work on the first, life on the second. */
-.wallpaperTagline {
+
+/* The overview printed on the desktop, behind any open window. */
+.overview {
     position: absolute;
-    left: 7%;
-    right: 7%;
-    bottom: calc(9% + 64px);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font: 500 clamp(11px, 1.1vw, 15px)/1.5 'Azeret Mono', monospace;
-    letter-spacing: 0.28em;
+    left: 120px;
+    top: 6%;
+    max-width: 460px;
+    color: #cbd5e1;
+    font: 400 14px/1.55 'Inter', sans-serif;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+.overview ul { margin: 0; padding: 0; list-style: none; }
+.overview p { margin: 0; }
+.overviewName {
+    margin: 0;
+    font: 600 44px/1.05 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+    color: #eff6ff;
+}
+.overviewRole {
+    margin-top: 10px !important;
+    font: 500 12px/1.8 'Azeret Mono', monospace;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(191, 219, 254, 0.88);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    color: #bfdbfe;
+}
+.overviewHeading {
+    margin: 26px 0 8px;
+    font: 600 11px/1 'Azeret Mono', monospace;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #60a5fa;
+}
+.overviewLead { color: #e2e8f0; margin-bottom: 6px !important; }
+.overviewList li { padding: 1px 0; }
+.overviewKey { color: #e2e8f0; font-weight: 600; }
+.overviewKey::after { content: ' ·'; color: #64748b; font-weight: 400; }
+.overviewLink, .overviewMore {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: 500 13px/1.55 'Azeret Mono', monospace;
+    color: #93c5fd;
+    text-shadow: inherit;
+}
+.overviewLink::after { content: ' —'; color: #64748b; }
+.overviewLink:hover, .overviewMore:hover { color: #e0f2fe; text-decoration: underline; text-underline-offset: 3px; }
+.overviewLink:focus-visible, .overviewMore:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; border-radius: 3px; }
+.overviewMore { margin-top: 4px; color: #60a5fa; }
+@media (max-width: 1180px) { .wallpaperCode { display: none; } }
+@media (max-height: 760px) {
+    .overview { top: 3%; font-size: 13px; line-height: 1.45; }
+    .overviewName { font-size: 36px; }
+    .overviewHeading { margin-top: 16px; }
 }
 
 .desktopIcons {
@@ -329,7 +370,10 @@
     .desktopArea { bottom: 58px; }
     .desktopIcons { display: none; }
     .wallpaperCode { display: none; }
-    .wallpaperTagline { left: 16px; right: 12px; bottom: 88px; gap: 8px; font-size: 9px; letter-spacing: 0.12em; }
+    .overview { left: 16px; right: 16px; top: 14px; bottom: 8px; max-width: none; overflow-y: auto; font-size: 13px; }
+    .overviewName { font-size: 32px; }
+    .overviewRole { font-size: 10px; letter-spacing: 0.08em; }
+    .overviewHeading { margin-top: 18px; }
     .filesWindow, .editorWindow { left: 2%; top: 3%; width: 96%; height: 92%; }
     .filesSidebar { width: 110px; }
     .topBarActivities { display: none; }

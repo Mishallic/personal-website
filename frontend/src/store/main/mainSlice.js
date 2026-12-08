@@ -6,11 +6,11 @@ import {resolvePath, toEntries} from "./entries";
 /** How many submitted commands the history queue keeps. */
 export const HISTORY_LIMIT = 50;
 
-/** The page starts in desktop mode when opened with #gui (the footer's GUI Version link). */
-const initialMode = () => (typeof window !== 'undefined' && window.location.hash === '#gui') ? 'gui' : 'cli';
+/** The site lands on the desktop; #cli in the url opens the terminal instead. */
+const initialMode = () => (typeof window !== 'undefined' && window.location.hash === '#cli') ? 'cli' : 'gui';
 
 const initialState = {
-    mode: initialMode(), // 'cli' (terminal) or 'gui' (desktop)
+    mode: 'gui',         // 'cli' (terminal) or 'gui' (desktop); read from the url at start-up
     motd: true,          // the welcome message above the log, shown until the screen is cleared
     logEntries: [],
     cmdHistory: [],      // bounded FIFO queue of submitted commands, oldest first
@@ -40,7 +40,7 @@ const setDirChildren = (state, dirName, entries) => {
 
 export const mainSlice = createSlice({
     name: 'log',
-    initialState,
+    initialState: () => ({...initialState, mode: initialMode()}), // read the url when the store is created
     reducers: {
         addSuccess: (state, action) => {
             state.logEntries = [...state.logEntries, action.payload];
@@ -162,11 +162,11 @@ export const resetLogHistoryIndex = () => dispatch => dispatch(resetHistoryIndex
 export const openReader = (name, content) => dispatch => dispatch(showReader({name, content}));
 export const closeReader = () => dispatch => dispatch(hideReader());
 export const clearCommandLog = () => dispatch => dispatch(clearLog());
-// Switch between the terminal and the desktop; the url hash mirrors it so #gui can be shared.
+// Switch between the terminal and the desktop; the url hash mirrors it so #cli can be shared.
 export const switchMode = (mode) => dispatch => {
     dispatch(setMode(mode));
     if (typeof window === 'undefined') return;
-    const hash = mode === 'gui' ? '#gui' : '';
+    const hash = mode === 'cli' ? '#cli' : '';
     if (window.location.hash !== hash)
         window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
 };

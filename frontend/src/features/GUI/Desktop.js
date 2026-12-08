@@ -7,6 +7,7 @@ import {SHOW_BLOG} from "../../store/structure";
 import FilesWindow from "./FilesWindow";
 import EditorWindow from "./EditorWindow";
 import Wallpaper from "./Wallpaper";
+import Overview from "./Overview";
 import {Icon} from "./icons";
 
 const TopBar = ({app}) => {
@@ -72,6 +73,9 @@ const Desktop = () => {
                 ))}
             </nav>
             <main className='desktopArea'>
+                <Overview projects={dirRoot.children.projects.children}
+                          onOpenProject={name => openFile(name, dirRoot.children.projects.children[name])}
+                          onOpenProjects={() => openFolder('root/projects')}/>
                 <div className='desktopIcons' data-testid='desktop-icons'>
                     <button className='desktopIcon' onClick={() => openFolder('root')}>
                         <Icon name='home' size={28}/>

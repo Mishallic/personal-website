@@ -35,6 +35,7 @@ const click = (element) => act(async () => {
 });
 
 beforeEach(() => {
+    window.history.replaceState(null, '', '/#cli'); // most tests drive the terminal; the site itself lands on the desktop
     global.fetch = jest.fn((url) => {
         const body = rows[url];
         return Promise.resolve({text: () => Promise.resolve(body ? JSON.stringify(body) : '')});
@@ -124,7 +125,7 @@ test('GUI Version opens the desktop, which browses the same tree, and Terminal r
     await click(screen.getByRole('link', {name: 'Desktop version'}));
     expect(screen.queryByRole('textbox', {name: 'command'})).not.toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument(); // the desktop starts with no window open
-    expect(window.location.hash).toBe('#gui');
+    expect(window.location.hash).toBe('');
     await click(screen.getByRole('button', {name: 'Files'}));
     expect(screen.getByRole('dialog', {name: 'Home'})).toBeInTheDocument();
 
@@ -145,13 +146,27 @@ test('GUI Version opens the desktop, which browses the same tree, and Terminal r
     expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal Shomary');
     await click(screen.getByRole('button', {name: 'Terminal'}));
     expect(screen.getByRole('textbox', {name: 'command'})).toBeInTheDocument();
-    expect(window.location.hash).toBe('');
+    expect(window.location.hash).toBe('#cli');
 
     await type('gui');
     expect(screen.queryByRole('dialog', {name: 'Home'})).not.toBeInTheDocument(); // no Files window on arrival
     await click(screen.getByRole('button', {name: 'Projects'}));
     expect(screen.getByRole('dialog', {name: 'projects'})).toBeInTheDocument();
     await click(screen.getByRole('button', {name: 'Terminal'}));
+});
+
+test('the site lands on the desktop, with an overview whose projects open', async () => {
+    window.history.replaceState(null, '', '/');
+    const store = configureStore({reducer: {main: mainReducer}});
+    render(<Provider store={store}><App/></Provider>);
+    expect(store.getState().main.mode).toBe('gui');
+    expect(screen.queryByRole('textbox', {name: 'command'})).not.toBeInTheDocument();
+    const overview = within(screen.getByRole('region', {name: 'overview'}));
+    expect(overview.getByRole('heading', {name: 'Mishal Shomary'})).toBeInTheDocument();
+    await click(overview.getByRole('button', {name: 'switchboard'}));
+    expect(screen.getByRole('dialog', {name: 'switchboard - Text Editor'})).toBeInTheDocument();
+    await click(overview.getByRole('button', {name: 'all projects →'}));
+    expect(screen.getByRole('dialog', {name: 'projects'})).toBeInTheDocument();
 });
 
 test('the login message explains the terminal, offers the desktop, and goes away on clear', async () => {

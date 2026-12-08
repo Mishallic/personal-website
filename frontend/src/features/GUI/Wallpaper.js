@@ -174,10 +174,6 @@ const Wallpaper = () => {
             <canvas ref={canvasRef} className='wallpaperCanvas'/>
             <div className='wallpaperShade'/>
             <pre className='wallpaperCode'>{CODE}</pre>
-            <div className='wallpaperTagline'>
-                <span>full-stack engineer · system design · technical leadership · amman, jordan</span>
-                <span>graphic designer by degree · tech 💻 · ai 🤖 · research 🔬 · gaming 🎮 · art 🎨</span>
-            </div>
         </div>
     );
 };
