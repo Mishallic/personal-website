@@ -72,7 +72,7 @@ office, sales and customer support. \`cd skills\` to see them.
 
 Arabic (native) · English (full professional proficiency)
 
-Contact: [mish.al.shomary@gmail.com](mailto:mish.al.shomary@gmail.com) · \`cat links\` for my profiles.
+Contact: [mishal.shomary@gmail.com](mailto:mishal.shomary@gmail.com) · \`cat links\` for my profiles.
 `;
 
 export default about;
