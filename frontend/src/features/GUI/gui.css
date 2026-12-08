@@ -197,17 +197,17 @@
 }
 .overviewList li { padding: 3px 0; }
 .overviewProject { display: block; font: 500 12.5px/1.4 'Azeret Mono', monospace; color: #93c5fd; }
-.overviewEmail { display: flex; align-items: center; gap: 10px; }
+.overviewEmail { display: flex; align-items: center; gap: 10px; color: #94a3b8 !important; font-size: 12px; }
 .overviewEmail span { color: inherit; }
 .overviewCopy {
     padding: 0;
     border: none;
     background: none;
-    color: #94a3b8;
+    color: #64748b;
     font: inherit;
     cursor: pointer;
 }
-.overviewCopy:hover { color: #e2e8f0; }
+.overviewCopy:hover { color: #cbd5e1; }
 .overviewCopy:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .overviewWhat { display: block; color: #94a3b8; font-size: 12px; line-height: 1.4; text-wrap: pretty; }
 /* Where the code on the left and the overview on the right would meet, the code gives way. */
