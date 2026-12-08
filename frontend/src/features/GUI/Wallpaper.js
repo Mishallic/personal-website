@@ -175,7 +175,7 @@ const Wallpaper = () => {
             <div className='wallpaperShade'/>
             <pre className='wallpaperCode'>{CODE}</pre>
             <div className='wallpaperTagline'>
-                <span>front-end &amp; full-stack engineer · system design · technical leadership · amman, jordan</span>
+                <span>full-stack engineer · system design · technical leadership · amman, jordan</span>
                 <span>graphic designer by degree · tech 💻 · ai 🤖 · research 🔬 · gaming 🎮 · art 🎨</span>
             </div>
         </div>

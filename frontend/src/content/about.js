@@ -1,7 +1,7 @@
 // Content of the `about` file. Markdown, rendered by the reader.
 const about = `# Mishal AlShomary
 
-Senior front-end & full-stack engineer · 📍 Amman, Jordan
+Senior full-stack engineer · 📍 Amman, Jordan
 
 👋 A resilient, fault-tolerant individual, trained on over 300 thousand parameters.
 Uses databases for memory and coffee for compute, so answers are retrieved, not hallucinated.
