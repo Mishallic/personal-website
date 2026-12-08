@@ -12,7 +12,7 @@ import {
 // Login message, like a terminal's message of the day: what to type, and the way out for non-programmers.
 const Motd = ({onDesktop}) => (
     <div className='cliMotd'>
-        <div><span aria-hidden='true'>👋 </span>Welcome to mishal-alshomary's terminal. Type <code>help</code> to see what you can do here.</div>
+        <div><span aria-hidden='true'>👋 </span>Welcome to mishal-shomary's terminal. Type <code>help</code> to see what you can do here.</div>
         <div>Not a programmer? <span aria-hidden='true'>🖥️ </span><a href='#gui' onClick={onDesktop}>Switch to the desktop version</a> instead.</div>
     </div>
 );
@@ -30,7 +30,7 @@ const CLI = ({log}) => {
     const cmdHistory = useSelector(state => state.main.cmdHistory);
     const logHistoryIndex = useSelector(state => state.main.logHistoryIndex);
     const motd = useSelector(state => state.main.motd);
-    const pwdPathUser = pwdPath.replace('root', 'mishal-alshomary');
+    const pwdPathUser = pwdPath.replace('root', 'mishal-shomary');
     const toDesktop = (e) => {
         e.preventDefault();
         e.stopPropagation();

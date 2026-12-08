@@ -1,5 +1,5 @@
 // Content of the `about` file. Markdown, rendered by the reader.
-const about = `# Mishal AlShomary
+const about = `# Mishal Shomary
 
 Senior full-stack engineer · 📍 Amman, Jordan
 

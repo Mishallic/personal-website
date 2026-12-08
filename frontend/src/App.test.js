@@ -48,7 +48,7 @@ afterEach(() => {
 
 test('renders the prompt and answers help', async () => {
     await renderApp();
-    expect(screen.getByText(/mishal-alshomary\$/)).toBeInTheDocument();
+    expect(screen.getByText(/mishal-shomary\$/)).toBeInTheDocument();
     await type('help');
     expect(screen.getByText('cat <file>')).toBeInTheDocument();
     expect(screen.getByText('open a file in the reader')).toBeInTheDocument();
@@ -137,11 +137,11 @@ test('GUI Version opens the desktop, which browses the same tree, and Terminal r
 
     const dock = within(screen.getByRole('navigation', {name: 'dock'}));
     await click(dock.getByRole('button', {name: 'About'}));
-    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal AlShomary');
+    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal Shomary');
     await click(screen.getByRole('button', {name: 'close about - Text Editor'}));
     const desktopIcons = within(screen.getByTestId('desktop-icons'));
     await click(desktopIcons.getByRole('button', {name: 'About'}));
-    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal AlShomary');
+    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal Shomary');
     await click(screen.getByRole('button', {name: 'Terminal'}));
     expect(screen.getByRole('textbox', {name: 'command'})).toBeInTheDocument();
     expect(window.location.hash).toBe('');
@@ -185,7 +185,7 @@ test('about, links, projects, skills and quit work as shortcuts from anywhere', 
     const store = await renderApp();
     await type('cd projects');
     await type('about');
-    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal AlShomary');
+    expect(screen.getByTestId('markdown')).toHaveTextContent('Mishal Shomary');
     await type('links');
     expect(screen.getByTestId('markdown')).toHaveTextContent('https://github.com/Mishallic');
     expect(screen.getByTestId('markdown')).toHaveTextContent('linkedin.com/in/mishal-alshomary');

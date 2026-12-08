@@ -128,7 +128,7 @@ const CMDProcessor = ({children}) => {
             cmd: command,
             time: timestamp(),
             response: response,
-            user: pwdPath.replace('root', 'mishal-alshomary'),
+            user: pwdPath.replace('root', 'mishal-shomary'),
         }
         dispatch(addLog(cmdObject));
     }, [createResponse, dispatch, pwdPath])

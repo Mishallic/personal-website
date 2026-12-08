@@ -4,19 +4,19 @@ export function fetchLog(amount = 1) {
             cmd: 'command1',
             time: '17-11-2022 01:25:11:20345',
             response: 'response1',
-            user: 'mishal-alshomary',
+            user: 'mishal-shomary',
         },
         {
             cmd: 'command2',
             time: '17-11-2022 01:25:11:20345',
             response: 'response2',
-            user: 'mishal-alshomary',
+            user: 'mishal-shomary',
         },
         {
             cmd: 'command3',
             time: '17-11-2022 01:25:11:20345',
             response: 'response3',
-            user: 'mishal-alshomary',
+            user: 'mishal-shomary',
         },
     ]
     return new Promise((resolve) =>
