@@ -14,6 +14,7 @@ export const availableCmds = [
 
     "about",
     "projects",
+    "skills",
     "blog",
     "links",
     "readme"

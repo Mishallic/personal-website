@@ -27,7 +27,7 @@ one click away in the footer.
 - **Desktop mode.** Top bar with a clock, a dock, a Files window that browses the same directory tree,
   and a Text Editor window for files. The wallpaper is one of two Rubick images, picked per visit.
 - **Content from GitHub.** The `projects` directory is generated from the repositories pinned on my
-  profile, README included, so the site works without a database.
+  profile plus a short extra list in the script, README included, so the site works without a database.
 - **Responsive.** The reader stacks under the terminal on phones; the desktop fills the screen.
 
 ## 🧱 Stack
@@ -97,7 +97,7 @@ The repo root is the Vercel project root. `vercel.json` builds `frontend/` into 
 | Icons | rendered from `frontend/public/icon.svg` |
 | Wallpapers | `frontend/public/wallpaper/`, listed in `frontend/src/features/GUI/Wallpaper.js` |
 
-Refresh the pinned projects (metadata and README of each pinned repository):
+Refresh the projects (metadata and README of each pinned repository, plus `EXTRA_REPOS` in the script):
 
 ```sh
 GITHUB_TOKEN=<token> node scripts/pinned-projects.js Mishallic

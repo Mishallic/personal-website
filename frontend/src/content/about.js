@@ -3,21 +3,18 @@ const about = `# Mishal AlShomary
 
 Senior front-end & full-stack engineer · 📍 Amman, Jordan
 
-👋 I build web applications end to end, with React, Next.js and Node.js at the core and production
-React Native alongside. Since 2019 I have shipped work in logistics, banking, education and
-research, and led front-end delivery as a team lead: architecture, development standards and
-mentoring. A graphic-design degree shapes how I approach UI, and a growing data toolkit
-(Python, SQL) supports the data work.
+👋 A resilient, fault-tolerant individual, trained on over 300 thousand parameters. Uses databases.
+
+I build software end to end, and these days I build it with AI as well as for it. Since 2019 I
+have shipped work in logistics, banking, education and research, and led front-end delivery as a
+team lead: architecture, development standards and mentoring. A graphic-design degree shapes how
+I approach UI.
+
+Runs on React, Next.js, Node.js, React Native, Python, SQL and MongoDB, with Docker and Linux
+underneath.
 
 This site is a terminal because I love terminals, and because Google's foobar screening process
 left a mark. Type \`help\` to see what it can do.
-
-## 🛠️ Skills
-
-- **Front-end:** React, Next.js, JavaScript, HTML, CSS, React Native (production)
-- **Back-end:** Node.js, REST APIs, PHP, Python
-- **Data:** MySQL, MongoDB, data analysis with Python and SQL
-- **Infrastructure and tools:** Docker, Linux, Apache, Git
 
 ## 💼 Experience
 
@@ -39,6 +36,15 @@ left a mark. Type \`help\` to see what it can do.
 
 ## 🚀 Selected projects
 
+- **piece-of-mind** (Python, SAM 3.1, Muse Spark): film yourself painting and the footage
+  becomes the painting's memory, with the painter removed. Every output pixel comes from the
+  camera, and a script checks that. Built for the Meta Global AI Developer Hackathon.
+- **rncrn8** (Python, MCP): a review panel of AI personas, each with its own memory, that review
+  your work separately, argue it out and learn from what turns out true.
+- **formhand** (TypeScript): a browser extension that fills web forms from pasted text, your AI
+  provider, or your AI app over MCP. It never reads passwords or card numbers.
+- **aspiration-server** (Node.js): a self-hosted auth server, as an alternative to Auth0 and
+  Clerk, with Argon2id, rotating refresh tokens and JWKS.
 - **hos-trip-planner** (Django, React): plans a truck trip under the FMCSA hours-of-service
   rules, placing every required rest, break and fuel stop on a route map and filling in the
   driver's daily log sheets. 332 back-end tests.
@@ -46,6 +52,12 @@ left a mark. Type \`help\` to see what it can do.
   time-based validation, against 3.85 – 4.00% for a rate-per-mile baseline.
 
 \`cd projects\` to browse these and more.
+
+## 🧠 Skills, the 2026 kind
+
+Skills I write for AI agents, published on Agensi. One makes the agent prove it finished, one
+automates a process (or says it isn't worth it), and a few hire it into a small business's back
+office, sales and customer support. \`cd skills\` to see them.
 
 ## 🎓 Certifications and education
 

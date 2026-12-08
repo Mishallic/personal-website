@@ -49,6 +49,7 @@ const Desktop = () => {
     const dock = [
         {id: 'files', label: 'Files', icon: 'home', action: () => openFolder('root')},
         {id: 'projects', label: 'Projects', icon: 'folder', action: () => openFolder('root/projects')},
+        {id: 'skills', label: 'Skills', icon: 'folder', action: () => openFolder('root/skills')},
         {id: 'blog', label: 'Blog', icon: 'folder', action: () => openFolder('root/blog')},
         {id: 'about', label: 'About', icon: 'user', action: () => openFile('about', dirRoot.children.about)},
         {id: 'links', label: 'Links', icon: 'link', action: () => openFile('links', dirRoot.children.links)},

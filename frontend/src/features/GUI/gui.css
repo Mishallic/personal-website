@@ -60,6 +60,7 @@
 .dockItem:hover { transform: scale(1.08); }
 .dockItem.files { background: #e95420; }
 .dockItem.projects { background: #772953; }
+.dockItem.skills { background: #c7511f; }
 .dockItem.blog { background: #5e2750; }
 .dockItem.about { background: #2c7fb8; }
 .dockItem.links { background: #0e8420; }

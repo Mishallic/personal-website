@@ -1,0 +1,26 @@
+[
+  {
+    "name": "proof-of-done",
+    "content": "# Proof of Done\n\nMakes your agent verify every change it makes to real records, wait for approval on anything irreversible, and report with counts that add up.\n\n- 🔗 **Get it:** https://agensi.io/skills/proof-of-done\n- **Price:** $29\n\n---\n\nFor the moment an AI agent says \"done\". It checks each change against the records it touched, holds anything it can't undo until you approve it, and ends with reconciled counts, the exceptions and an audit ledger. It doesn't stop at \"looks good to me\".\n"
+  },
+  {
+    "name": "process-autopilot",
+    "content": "# Process Autopilot\n\nTurns a repetitive business process into a reliable automation with real payback numbers, or tells you honestly it isn't worth automating.\n\n- 🔗 **Get it:** https://agensi.io/skills/process-autopilot\n- **Price:** $29\n\n---\n\nIt looks at a process, works out the payback, and returns either a failure-safe automation plan with a runbook or a polite \"keep doing it by hand\".\n"
+  },
+  {
+    "name": "follow-through",
+    "content": "# Follow-Through\n\n- 🔗 **Get it:** https://agensi.io/skills/follow-through\n- **Price:** $19\n"
+  },
+  {
+    "name": "back-office",
+    "content": "# Back Office\n\nThe money side of a small business, done exactly: quotes and invoices with correct tax and margin, credit notes, who owes you what, and \"am I actually making money?\"\n\n- 🔗 **Get it:** https://agensi.io/skills/back-office\n- **Price:** $24\n- **Needs:** Python 3.8+\n\n---\n\nIt reconciles bank exports against invoices and returns customer balances, days overdue and reminder drafts that wait for you to send them.\n"
+  },
+  {
+    "name": "relentless-closer",
+    "content": "# Hire a polite but relentless closer\n\nTurns the quotes you sent into jobs you won, without discounting your margin away.\n\n- 🔗 **Get it:** https://agensi.io/skills/hire-a-polite-but-relentless-closer\n- **Price:** $24\n- **Needs:** Python 3.8+\n\n---\n\nIt tracks open quotes and tells you who to follow up today and in what order. It drafts the messages, answers \"too expensive\" without dropping below your price floor, and reports your win rate honestly.\n"
+  },
+  {
+    "name": "customer-support-lead",
+    "content": "# Hire a Customer-Support Lead\n\nCalm, exact replies to every customer from your own policies: refunds worked out to the cent, nothing promised you can't keep, and the risky messages handed to you.\n\n- 🔗 **Get it:** https://agensi.io/skills/hire-a-customer-support-lead\n- **Price:** $19\n- **Needs:** Python 3.8+\n"
+  }
+]

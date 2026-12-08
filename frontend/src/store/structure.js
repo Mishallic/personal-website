@@ -1,4 +1,5 @@
 import pinnedProjects from "../content/projects.json";
+import aiSkills from "../content/skills.json";
 import about from "../content/about";
 import links from "../content/links";
 import readme from "../content/readme";
@@ -26,6 +27,11 @@ export const structure = {
                 "type": "dir",
                 "child_type": CHILD_TYPE.FILE,
                 "children": fileEntries(pinnedProjects)
+            },
+            "skills": {
+                "type": "dir",
+                "child_type": CHILD_TYPE.FILE,
+                "children": fileEntries(aiSkills)
             },
             "blog": {
                 "type": "dir",

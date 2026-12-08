@@ -8,7 +8,7 @@ was an inspiration.
 ## ⌨️ How to use
 
 It works like a Linux shell: \`ls\`, \`cd\`, \`cat\`, Tab completion and ↑ / ↓ history. Type \`help\` or
-\`!\` for the full list. \`about\`, \`projects\`, \`blog\` and \`links\` jump straight to the right place.
+\`!\` for the full list. \`about\`, \`projects\`, \`skills\`, \`blog\` and \`links\` jump straight to the right place.
 
 ## 🧰 Technologies
 
@@ -27,7 +27,7 @@ It works like a Linux shell: \`ls\`, \`cd\`, \`cat\`, Tab completion and ↑ / �
 - **Store:** Redux Toolkit; holds the directory tree, the working directory, the command history
   queue and the reader state.
 - **Content:** \`about\`, \`links\` and this page are bundled with the app; \`projects\` is generated
-  from the repositories pinned on GitHub; blog posts come from the database when one is connected.
+  from my GitHub repositories; \`skills\` lists the skills I publish for AI agents; blog posts come from the database when one is connected.
 
 Source: [github.com/Mishallic/personal-website](https://github.com/Mishallic/personal-website)
 `;

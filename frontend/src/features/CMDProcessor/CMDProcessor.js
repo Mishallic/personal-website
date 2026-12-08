@@ -23,6 +23,7 @@ const HELP_ITEMS = [
     {usage: 'clear', description: 'clear the screen (also: clr)'},
     {usage: 'about', description: 'who I am and what I do (cat about)'},
     {usage: 'projects', description: 'my projects (cd projects)'},
+    {usage: 'skills', description: 'skills I wrote for AI agents (cd skills)'},
     {usage: 'blog', description: 'my blog (cd blog)'},
     {usage: 'links', description: 'where to find me (cat links)'},
     {usage: 'readme', description: 'about this site (cat readme)'},
@@ -94,6 +95,7 @@ const CMDProcessor = ({children}) => {
                 dispatch(openReader(cmdKeyword, fileContent(dirRoot.children[cmdKeyword])));
                 return;
             case "projects": // shortcut for `cd projects`, from anywhere
+            case "skills":   // shortcut for `cd skills`, from anywhere
             case "blog":     // shortcut for `cd blog`, from anywhere
                 dispatch(changePath('root/' + cmdKeyword));
                 return;
