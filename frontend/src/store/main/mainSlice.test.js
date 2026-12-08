@@ -4,7 +4,8 @@ import {CHILD_TYPE} from '../structure';
 
 const {pushHistory, clearLog, addSuccess, updatePWD, projectsSuccess} = mainSlice.actions;
 const run = (actions) => actions.reduce(reducer, undefined);
-const bundledProjects = () => Object.keys(reducer(undefined, {type: 'init'}).dirRoot.children.projects.children);
+// The GitHub projects bundled from projects.json (the projects folder also holds agent-skills, which has no repo).
+const bundledProjects = () => require('../../content/projects.json').map(project => project.name);
 
 describe('command history queue', () => {
     test('keeps at most HISTORY_LIMIT commands, dropping the oldest first', () => {
@@ -73,7 +74,7 @@ describe('bundled pinned projects', () => {
         const entries = toEntries([{name: names[0], about: 'from db'}, {name: 'extra', about: 'x'}], {child_type: CHILD_TYPE.FILE});
         const state = run([projectsSuccess(entries)]);
         const children = state.dirRoot.children.projects.children;
-        expect(Object.keys(children)).toEqual([...names, 'extra']);
+        expect(Object.keys(children)).toEqual([...names, 'agent-skills', 'extra']);
         expect(children[names[0]].content).toBe('from db');
     });
 });
