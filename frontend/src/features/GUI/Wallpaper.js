@@ -2,7 +2,7 @@ import {useEffect, useRef} from "react";
 
 // Desktop wallpaper: a generative flow field, drawn once per visit. Thousands of particles follow a
 // smooth noise field and leave faint blue trails on black, like a long-exposure photo of light.
-// Each page load gets a new seed, so no two visits draw the same picture.
+// Each page load, and each return to the tab, gets a new seed, so no two visits draw the same picture.
 
 const PALETTE = [
     [30, 58, 138],   // deep navy
@@ -136,9 +136,17 @@ const Wallpaper = () => {
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas || isTestEnv()) return;
-        const seed = Math.floor(Math.random() * 2 ** 31);
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+        let seed = newSeed();
         let stop = draw(canvas, seed, !reduced);
+        // Coming back to the tab draws a brand-new picture, growing in again.
+        const onVisible = () => {
+            if (document.visibilityState !== 'visible') return;
+            stop();
+            seed = newSeed();
+            stop = draw(canvas, seed, !reduced);
+        };
         // Redraw the same picture (same seed) at the new size, without animating again.
         let timer;
         const onResize = () => {
@@ -148,10 +156,12 @@ const Wallpaper = () => {
                 stop = draw(canvas, seed, false);
             }, 200);
         };
+        document.addEventListener('visibilitychange', onVisible);
         window.addEventListener('resize', onResize);
         return () => {
             stop();
             clearTimeout(timer);
+            document.removeEventListener('visibilitychange', onVisible);
             window.removeEventListener('resize', onResize);
         };
     }, []);
